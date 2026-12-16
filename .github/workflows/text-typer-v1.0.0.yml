@@ -31,9 +31,14 @@ jobs:
           ./packaging/build-portable.ps1
           python -B tests/verify_portable_windows.py dist/TextTyper-windows-x64.exe
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B tests/verify_portable_windows.py dist/TextTyper-windows-x64.exe --self-test
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $exe = Get-Item -LiteralPath dist/TextTyper-windows-x64.exe
           if ($exe.VersionInfo.ProductVersion -ne '1.0.0') { throw 'Unexpected version' }
-          Compress-Archive -LiteralPath (Get-Item dist/THIRD-PARTY-NOTICES.txt).FullName, (Get-Item dist/licenses).FullName -DestinationPath dist/Third-Party-Notices.zip
+          $notices = @((Resolve-Path -LiteralPath dist/THIRD-PARTY-NOTICES.txt).Path, (Resolve-Path -LiteralPath dist/licenses).Path)
+          Compress-Archive -LiteralPath $notices -DestinationPath dist/Third-Party-Notices.zip
+          $checksum = (Get-FileHash -Algorithm SHA256 -LiteralPath dist/Third-Party-Notices.zip).Hash.ToLowerInvariant()
+          Add-Content -LiteralPath dist/SHA256SUMS.txt -Encoding ascii -Value "$checksum  Third-Party-Notices.zip"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: text-typer-v1.0.0-exact-windows-build
@@ -67,7 +72,6 @@ jobs:
           tag=v1.0.0
           cd dist
           sha256sum --check --strict SHA256SUMS.txt
-          expected=$(sha256sum TextTyper-windows-x64.exe | cut -d ' ' -f1)
           existing_releases=$(gh api --paginate "repos/$repo/releases" --jq ".[] | select(.tag_name == \"$tag\") | .id")
           test -z "$existing_releases"
           rc=0
@@ -77,6 +81,9 @@ jobs:
           draft=$(gh api --paginate "repos/$repo/releases" --jq ".[] | select(.tag_name == \"$tag\" and .draft) | .id")
           [[ "$draft" =~ ^[0-9]+$ ]]
           test "$(gh api "repos/$repo/releases/$draft/assets" --jq 'length')" -eq 3
-          digest=$(gh api "repos/$repo/releases/$draft/assets" --jq '.[] | select(.name == "TextTyper-windows-x64.exe" and .state == "uploaded") | .digest')
-          test "$digest" = "sha256:$expected"
+          for asset in TextTyper-windows-x64.exe SHA256SUMS.txt Third-Party-Notices.zip; do
+            expected=$(sha256sum "$asset" | cut -d ' ' -f1)
+            digest=$(gh api "repos/$repo/releases/$draft/assets" --jq ".[] | select(.name == \"$asset\" and .state == \"uploaded\") | .digest")
+            test "$digest" = "sha256:$expected"
+          done
           gh api -X PATCH "repos/$repo/releases/$draft" -F draft=false --jq '.html_url'
