@@ -71,6 +71,7 @@ jobs:
           repo=bryanbychen/text-typer
           tag=v1.0.0
           cd dist
+          sed -i 's/\r$//' SHA256SUMS.txt
           sha256sum --check --strict SHA256SUMS.txt
           existing_releases=$(gh api --paginate "repos/$repo/releases" --jq ".[] | select(.tag_name == \"$tag\") | .id")
           test -z "$existing_releases"
