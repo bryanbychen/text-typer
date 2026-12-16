@@ -4,13 +4,20 @@
 
 A small offline Windows tool that sends text, one character at a time, to a text editor you choose. It uses Windows keyboard events; it does not paste or send text over the network.
 
+## Download for Windows (x64)
+
+[Get the portable EXE from GitHub Releases](https://github.com/bryanbychen/text-typer/releases).
+Download `TextTyper-windows-x64.exe` and open it. No Python or installation required.
+The executable is unsigned; Windows may display a SmartScreen warning. Verify the
+file against the release's `SHA256SUMS.txt` before using it.
+
 ## App preview
 
 ![Text Typer showing a fictional English and Chinese draft, countdown, per-character speed and the Start typing button](docs/images/text-typer-en.png)
 
 This is the real Tk app rendered on an isolated Windows desktop with fictional text and a fake keyboard backend. No text was sent to another app.
 
-## Run it
+## Run from source
 
 1. On Windows, install Python 3.10 or later with Tcl/Tk. No pip packages are needed.
 2. Open PowerShell in this repository and run:
@@ -19,7 +26,7 @@ This is the real Tk app rendered on an isolated Windows desktop with fictional t
    py -3 text_typer.pyw
    ```
 
-   If py is unavailable but python runs Python 3, use python text_typer.pyw instead. You can also run the included `启动逐字输入工具.bat`. This preview does not ship a compiled launcher. The original launcher remains in the historical branch.
+   If py is unavailable but python runs Python 3, use python text_typer.pyw instead. You can also run the included `启动逐字输入工具.bat`.
 
 3. Open an empty local editor such as Notepad. Try `Hello, 你好!`. Review the preview, select **Start typing**, then click the editor before the countdown ends.
 4. Hold **F8** until it stops. Switching to another foreground window also stops the run. If the Text Typer window is open, its **Stop** button and **Esc** are available.
@@ -35,6 +42,8 @@ This is the real Tk app rendered on an isolated Windows desktop with fictional t
 Use only in apps and fields where automated typing is allowed. The tool identifies the foreground **window**, not the field inside it. Do not switch fields during a run or use it for passwords or other sensitive content. It does not bypass Windows or application restrictions.
 
 ## Verification and design
+
+[Build the portable EXE and verify it on Windows](packaging/README.md).
 
 Run `py -3 -m unittest discover -s tests -v` to exercise timing, cancellation, focus changes, input preparation and language persistence without issuing real keystrokes.
 

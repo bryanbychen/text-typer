@@ -5,3 +5,7 @@ __pycache__/
 *.pdb
 *.log
 validation/
+
+.build-venv/
+/dist/
+/text-typer-build-*/

@@ -1,0 +1,20 @@
+Text Typer Windows portable bundle
+=================================
+These notices are for bundled components only. They do not declare a license
+for the Text Typer project or change any third-party terms.
+
+- CPython 3.14.9 (Python Software Foundation), including the standard library
+  and its bundled notices: CPython-3.14.9-LICENSE.txt.
+  https://www.python.org/downloads/release/python-3149/
+- Tcl 9.0.4 and Tk 9.0.4: tcl-9.0.4-license.terms and tk-9.0.4-license.terms.
+  https://github.com/tcltk/tcl/tree/core-9-0-4
+  https://github.com/tcltk/tk/tree/core-9-0-4
+- PyInstaller 6.22.3 bootloader and standard hooks, unmodified:
+  PyInstaller-6.22.3-COPYING.txt (includes its bundling exception).
+  https://pyinstaller.org/en/stable/license.html
+- Microsoft Visual C++ runtime components, when present, are the redistributable
+  runtime delivered with the Windows CPython distribution; Microsoft retains
+  copyright in these components. https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files
+
+The Python and Tcl/Tk binaries are redistributed unmodified. No third-party
+illustration, icon, or font is embedded by Text Typer.
