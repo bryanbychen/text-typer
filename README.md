@@ -6,7 +6,7 @@ A small offline Windows tool that sends text, one character at a time, to a text
 
 ## Download for Windows (x64)
 
-[Get the portable EXE from GitHub Releases](https://github.com/bryanbychen/text-typer/releases).
+[Download TextTyper-windows-x64.exe](https://github.com/bryanbychen/text-typer/releases/download/v1.0.0/TextTyper-windows-x64.exe) · [Release notes and checksums](https://github.com/bryanbychen/text-typer/releases/tag/v1.0.0).
 Download `TextTyper-windows-x64.exe` and open it. No Python or installation required.
 The executable is unsigned; Windows may display a SmartScreen warning. Verify the
 file against the release's `SHA256SUMS.txt` before using it.

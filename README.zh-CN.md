@@ -6,7 +6,7 @@
 
 ## 下载 Windows x64 版
 
-[从 GitHub Releases 下载便携 EXE](https://github.com/bryanbychen/text-typer/releases)。
+[直接下载 TextTyper-windows-x64.exe](https://github.com/bryanbychen/text-typer/releases/download/v1.0.0/TextTyper-windows-x64.exe) · [发布说明与校验和](https://github.com/bryanbychen/text-typer/releases/tag/v1.0.0)。
 下载 `TextTyper-windows-x64.exe` 后双击打开，不用安装 Python。
 程序未签名，Windows 可能显示 SmartScreen 提示；请先对照发布页附带的
 `SHA256SUMS.txt` 核对文件。
