@@ -1,29 +1,41 @@
-# 逐字输入工具
+# Text Typer
 
-一个我和 GPT 一起做的 Windows 小工具（去年为了混过在线考试禁止粘贴和相关插件的限制，我冒出了从较底层模拟键盘连续输入的想法，没想到意外好用）。把文字放进工具里，选好目标输入框，倒计时结束后，工具就会通过 Windows 键盘事件逐字输入。
+[简体中文](README.zh-CN.md)
 
-## 安装与使用
+A small offline Windows tool that sends text, one character at a time, to a text editor you choose. It uses Windows keyboard events; it does not paste or send text over the network.
 
-1. 在 Windows 上安装带 Tkinter 的 Python 3。使用 `TextTyper.exe` 启动时，需要能从 `PATH` 找到 `pythonw.exe`。
-2. 下载或克隆这个仓库，将项目文件放在同一个目录。双击 `TextTyper.exe` 启动，也可以在项目目录中运行 `py -3 text_typer.pyw`。
-3. 在工具里输入要发送的文字。第一次可以用记事本试一下，例如输入 `你好，世界！`。
-4. 点击 **② 开始输入 → ③ 点网页输入框**。工具会最小化，在倒计时结束前点中目标输入框。
-5. 工具开始逐字输入。按住 **F8** 直到输入停止，或在输入期间切换到另一个窗口。
+## App preview
 
-## 设置与输入规则
+![Text Typer showing a fictional English and Chinese draft, countdown, per-character speed and the Start typing button](docs/images/text-typer-en.png)
 
-- 准备时间默认 5 秒，可设为 2 至 30 秒。
-- 每字间隔默认 80 毫秒，可设为 20 至 1000 毫秒。
-- 支持中文等 Unicode 字符。部分应用或网页可能限制模拟按键。
-- 换行会发送 Enter，可能触发表单提交。制表符按每 4 列的制表位展开为空格。
-- 工具本身没有网络请求、剪贴板读写或文本保存功能。
+This is the real Tk app rendered on an isolated Windows desktop with fictional text and a fake keyboard backend. No text was sent to another app.
 
-## 项目文件
+## Run it
 
-| 文件 | 用途 |
-| --- | --- |
-| `text_typer.pyw` | Tkinter 界面和 Windows 键盘输入逻辑 |
-| `Launcher.cs` | Windows 启动器的 C# 源码 |
-| `TextTyper.exe` | 启动同目录中的 Python 脚本 |
-| `启动逐字输入工具.bat` | 从同目录启动 Windows 启动器 |
-| `使用说明.txt` | 原版简明说明 |
+1. On Windows, install Python 3.10 or later with Tcl/Tk. No pip packages are needed.
+2. Open PowerShell in this repository and run:
+
+   ```powershell
+   py -3 text_typer.pyw
+   ```
+
+   If py is unavailable but python runs Python 3, use python text_typer.pyw instead. You can also run the included `启动逐字输入工具.bat`. This preview does not ship a compiled launcher. The original launcher remains in the historical branch.
+
+3. Open an empty local editor such as Notepad. Try `Hello, 你好!`. Review the preview, select **Start typing**, then click the editor before the countdown ends.
+4. Hold **F8** until it stops. Switching to another foreground window also stops the run. If the Text Typer window is open, its **Stop** button and **Esc** are available.
+
+## What it does
+
+- Shows a draft preview and a character count after tab expansion, before sending anything.
+- English at first launch, with a persistent Simplified Chinese UI option. Both UIs support Unicode input.
+- Countdown: **2–30 seconds** (default 5). Interval: **20–1,000 ms** (default 80). Windows can delay delivery slightly.
+- Tabs expand to four-column tab stops. Multi-line drafts require explicit consent: line breaks emit **Enter**, which can submit a form.
+- No network requests or saved drafts. Sending does not use the clipboard. The app stores only the chosen interface language in `%LOCALAPPDATA%\TextTyper\settings.json`.
+
+Use only in apps and fields where automated typing is allowed. The tool identifies the foreground **window**, not the field inside it. Do not switch fields during a run or use it for passwords or other sensitive content. It does not bypass Windows or application restrictions.
+
+## Verification and design
+
+Run `py -3 -m unittest discover -s tests -v` to exercise timing, cancellation, focus changes, input preparation and language persistence without issuing real keystrokes.
+
+The refresh draws on [Windows layout and spacing guidance](https://learn.microsoft.com/en-us/windows/apps/design/style/spacing). I reviewed [Microsoft Fluent System Icons](https://github.com/microsoft/fluentui-system-icons/blob/main/LICENSE) (MIT) and [Lucide](https://github.com/lucide-icons/lucide/blob/main/LICENSE) (ISC with listed exceptions) as references; no external icon, illustration, font, or Dayperch code is bundled. Original Text Typer project: [bryanbychen](https://github.com/bryanbychen). The repository does not currently declare a project license.
